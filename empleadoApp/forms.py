@@ -13,6 +13,7 @@ class EmpleadoForm(forms.ModelForm):
         }
         validators = {
             'email': [validators.validate_email],
+            'nombre': [validators.MinLengthValidator(3), validators.MaxLengthValidator(100)]
         }
     nombre=forms.CharField(
         required=True,
@@ -22,6 +23,7 @@ class EmpleadoForm(forms.ModelForm):
         #     validators.MinLengthValidator(3),
         #     validators.MaxLengthValidator(100),
         # ]
+        widget=forms.TextInput(attrs={'class':'form-control'}),
         )
 
     def clean_nombre(self):
